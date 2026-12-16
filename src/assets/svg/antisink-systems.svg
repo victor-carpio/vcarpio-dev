@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="251.32266mm"
+   height="282.69098mm"
+   viewBox="0 0 251.32267 282.69098"
+   version="1.1"
+   id="svg1"
+   xml:space="preserve"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg"><sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:document-units="mm"
+     showguides="true"><sodipodi:guide
+       position="-249.02636,364.27403"
+       orientation="1,0"
+       id="guide2"
+       inkscape:locked="false" /><sodipodi:guide
+       position="-2.0693166,403.93683"
+       orientation="0,-1"
+       id="guide3"
+       inkscape:locked="false" /><inkscape:page
+       x="0"
+       y="0"
+       width="251.32268"
+       height="282.69098"
+       id="page2"
+       margin="0"
+       bleed="0" /></sodipodi:namedview><defs
+     id="defs1" /><g
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer"
+     id="layer1"
+     transform="translate(20.618764,-7.2455895)"><path
+       style="fill:#ffffff;fill-opacity:1;stroke-width:1.41421"
+       d="M 22.311957,783.82786 C 30.827163,767.29924 87.174087,655.77083 147.52735,535.98694 207.88061,416.20305 293.17224,246.92169 337.06431,159.80613 L 416.86808,1.4142136 h 59.75722 59.75721 L 697.76163,321.73358 c 88.75851,176.17566 180.83538,358.82134 204.61526,405.87929 l 43.23614,85.55992 -29.29945,0.38125 -29.29946,0.38123 -60.60874,-34.84055 c -33.33481,-19.1623 -69.33367,-39.90778 -79.99749,-46.10105 l -19.38876,-11.2605 -23.87734,-46.91118 C 690.00925,649.02084 633.83999,537.70167 578.32121,427.44605 522.80242,317.19042 477.02294,226.98128 476.58904,226.98128 c -0.43391,0 -47.79884,93.39112 -105.25538,207.53584 -57.45654,114.14471 -113.75897,225.59353 -125.11652,247.66405 l -20.65008,40.12821 -23.33452,13.43955 c -12.83399,7.39175 -48.67894,27.99512 -79.65545,45.78526 L 66.256171,813.8799 H 36.542969 6.8297667 Z"
+       id="path8"
+       transform="matrix(0.26458333,0,0,0.26458333,-21.05608,6.8714122)"
+       inkscape:export-filename="ANTISINK 2027.png"
+       inkscape:export-xdpi="300"
+       inkscape:export-ydpi="300" /><path
+       style="fill:#1f9ae8;fill-opacity:1;stroke-width:1.41421"
+       d="m 1.6567237,1068.7919 c 0.2630169,-0.5834 16.8250973,-33.5169 36.8046223,-73.18556 l 36.32641,-72.12489 22.356645,-12.85702 C 309.40453,788.5563 475.36896,693.67175 476.62061,693.67175 c 0.86965,0 87.60928,49.42612 192.75475,109.83583 105.14548,60.4097 195.18467,112.11688 200.08709,114.90485 l 8.91352,5.06902 36.34132,72.07064 c 19.98773,39.63881 36.55346,72.57231 36.81273,73.18551 0.25928,0.6132 -12.89243,1.115 -29.22599,1.115 H 892.60664 L 684.61547,950.25215 476.62428,830.65175 268.62291,950.25215 60.621547,1069.8526 H 30.900029 c -16.346835,0 -29.5063221,-0.4773 -29.2433053,-1.0607 z"
+       id="path9"
+       transform="matrix(0.26458333,0,0,0.26458333,-21.05608,6.8714122)" /></g></svg>

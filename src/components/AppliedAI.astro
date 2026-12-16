@@ -1,0 +1,28 @@
+---
+import { copy, type Locale } from "../data/copy";
+
+interface Props {
+  lang: Locale;
+  mode: "business" | "partner";
+}
+const { lang, mode } = Astro.props;
+const { label, title, intro, items } = copy[lang].applied[mode];
+---
+
+<section id="applied-ai">
+  <div class="wrap applied">
+    <div>
+      <div class="kicker">{label}</div>
+      <h2>{title}</h2>
+      <p>{intro}</p>
+    </div>
+    <dl>
+      {items.map(([heading, detail], i) => (
+        <div>
+          <dt><span aria-hidden="true">0{i + 1}</span>{heading}</dt>
+          <dd>{detail}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>

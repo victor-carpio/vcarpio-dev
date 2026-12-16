@@ -3,38 +3,49 @@ import { sendEmail } from "@services/mailjet";
 import { getContactEmailData } from "@services/mailjet/templates/contact";
 
 export const POST: APIRoute = async ({ request }) => {
-  const data = { name: '', email: '', message: '' };
-  const formData = await request.formData();
-  const errors: string[] = [];
-
-  Object.keys(data).forEach((field) => {
-    const value = formData.get(field);
-
-    if(!value) {
-      errors.push(field);
-    } else {
-      data[field as 'name' | 'email' | 'message'] = value as string;
-    }
-  });
-
-  if(errors.length > 0) {
-    return new Response(
-      JSON.stringify({
-        success: false,
-        message: 'All fields are important!',
-        errors
-      }), { status: 200 }
-    );
-  }
-
-  const { success } = await sendEmail(getContactEmailData(data))
-
-  return new Response(
-    JSON.stringify({
-      success,
-      message: success ? 'Your message has been sent!' : 'It has been an error sending the message!',
-      errors
+  const data = await request.formData().catch(() => null);
+  const field = (key: string) => String(data?.get(key) ?? "").trim();
+  const name = field("name"),
+    email = field("email"),
+    message = field("message");
+  const date = field("date");
+  const origins = new Map(
+    Object.entries({
+      business: "Empresa",
+      partner: "Colaborador",
+      header: "Cabecera",
+      intro: "Inicio",
+      services: "Servicios",
+      projects: "Proyectos",
+      footer: "Navegación",
+      contact: "Contacto",
     }),
-    { status: 200 }
   );
+  const origin = [
+    "vcarpio.dev",
+    origins.get(field("mode")),
+    origins.get(field("source")),
+    ["es", "ca", "en"].includes(field("lang")) && field("lang").toUpperCase(),
+  ]
+    .filter(Boolean)
+    .join(" · ");
+  if (
+    !name ||
+    name.length > 100 ||
+    /[\r\n]/.test(name) ||
+    email.length > 254 ||
+    !/^\S+@[^\s@]+\.[^\s@]+$/.test(email) ||
+    !message ||
+    message.length > 4000 ||
+    (date && !/^\d{4}-\d{2}-\d{2}$/.test(date))
+  ) {
+    return Response.json({ success: false }, { status: 400 });
+  }
+  const body = [date && "Fecha propuesta: " + date, message]
+    .filter(Boolean)
+    .join("\n\n");
+  const { success } = await sendEmail(
+    getContactEmailData({ name, email, subject: origin, message: body }),
+  );
+  return Response.json({ success }, { status: success ? 200 : 503 });
 };

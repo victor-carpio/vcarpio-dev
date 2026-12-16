@@ -1,9 +1,9 @@
 [
   {
-    "year": "2023 - Currently",
+    "year": "2023 - 2025",
     "title": "Fullstack Developer",
     "organisation": "Freelance",
-    "description": "",
+    "description": "I built websites for independent professionals and businesses, improved existing platforms and helped with migrations. I contributed to an IoT system that synced camera recordings with order pickups. At a car factory, I helped develop a system to track which workstation each vehicle was at and log incidents.",
     "type": "job",
     "technologies": [
       "HTML",
@@ -39,9 +39,9 @@
   },
   {
     "year": "2021 - 2023",
-    "title": "CTO & Fullstack Developer",
+    "title": "Fullstack Developer, CTO",
     "organisation": "Shellock",
-    "description": "Building an IoT infrastructure, interface and customer's API. Pitching at events and partnership development. Customer success for support and product development.",
+    "description": "I joined Shellock as a fullstack developer and later became CTO. I worked closely with the CEO to strengthen our MVP. We used feedback from pilots and customer conversations to decide what belonged on the roadmap, and I built those features.",
     "type": "job",
     "technologies": [
       "HTML",
@@ -57,22 +57,10 @@
     ]
   },
   {
-    "year": "2018",
-    "title": "Mobile Web Specialist",
-    "organisation": "Google",
-    "description": "Website layout and styling, networking, accessibility, PWA, progressive enhancement, performance, optimisation and caching. Security, testing and debugging. JS design principles.",
-    "type": "certification",
-    "technologies": [
-      "HTML",
-      "CSS",
-      "Javascript"
-    ]
-  },
-  {
     "year": "2017 - 2021",
-    "title": "Frontend Tech Lead",
+    "title": "Frontend Developer, Frontend Tech Lead",
     "organisation": "Marfeel",
-    "description": "Solving technical problems equally well with OO, DOM oriented, or JS. Understanding web technology stack. Providing technical support to the team and customer success. Supporting the team by conducting educational talks about the product and technologies. Developing technical standards to review and generate code.",
+    "description": "I joined as a frontend developer and was promoted to Frontend Tech Lead. On pages visited by thousands of people, I championed coding practices that kept load times low and layouts responsive across screen sizes.",
     "type": "job",
     "technologies": [
       "HTML",

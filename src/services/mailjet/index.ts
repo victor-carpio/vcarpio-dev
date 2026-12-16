@@ -1,25 +1,18 @@
-import Mailjet from 'node-mailjet';
-import type { RequestData } from 'node-mailjet/declarations/request/Request';
-
-const SUCCESS_STATUS = [200, 201];
-
-const mailjet = new Mailjet({
-  apiKey: import.meta.env.MAILJET_API_KEY,
-  apiSecret: import.meta.env.MAILJET_SECRET_KEY
-});
+import Mailjet from "node-mailjet";
+import type { RequestData } from "node-mailjet/declarations/request/Request";
 
 export const sendEmail = async (data: RequestData) => {
-  let success = false;
-  const request = await mailjet
-    .post('send', { version: 'v3.1' })
-    .request(data)
-    .catch((error: Error) =>
-      console.error('Error using Mailjet service:', error)
-    );
-
-  if(request) {
-    success = SUCCESS_STATUS.includes(request.response.status);
+  const apiKey = import.meta.env.MAILJET_API_KEY;
+  const apiSecret = import.meta.env.MAILJET_SECRET_KEY;
+  if (!apiKey || !apiSecret) return { success: false };
+  try {
+    const mailjet = new Mailjet({ apiKey, apiSecret });
+    const result = await mailjet
+      .post("send", { version: "v3.1" })
+      .request(data);
+    return { success: [200, 201].includes(result.response.status) };
+  } catch {
+    console.error("Mailjet delivery failed");
+    return { success: false };
   }
-
-  return { success };
-}
+};

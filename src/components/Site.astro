@@ -1,0 +1,699 @@
+---
+import SpeedInsights from "@vercel/speed-insights/astro";
+import { Image } from "astro:assets";
+import "@fontsource-variable/manrope";
+import font from "@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url";
+import "../site.css";
+import portrait from "../assets/images/victor-portrait.jpeg";
+import workshop from "../assets/images/victor-workshop.jpeg";
+import {
+  view,
+  profile,
+  siteMap,
+  sections,
+  workExamples,
+  toolbox,
+  route,
+  modes,
+  type Mode,
+} from "../data/views";
+import antiLogo from "../assets/svg/antisink-systems.svg";
+import irLogo from "../assets/svg/ingersoll-rand.svg";
+import antisink from "../assets/images/antisink-project.png";
+import shellock from "../assets/images/shellock-project.png";
+import wheelhub from "../assets/svg/wheelhub.svg";
+import marfeel from "../assets/svg/marfeel.svg";
+import shellLogo from "../assets/svg/shellock.svg";
+import { locales, type Locale } from "../data/copy";
+import AppliedAI from "./AppliedAI.astro";
+import ActionIcon from "./ActionIcon.astro";
+import Contact from "./Contact.astro";
+interface Props {
+  lang: Locale;
+  mode?: Mode;
+}
+const { lang, mode = "business" } = Astro.props;
+const { t, options, headline, pitch, cta, work, labels } = view(lang, mode);
+const langs = Object.keys(locales) as Locale[];
+const url = (l: Locale) => new URL(route(l, mode), Astro.site).href;
+const paths = [
+  "M4 21V4h11v17M15 10h5v11M2 21h20M8 8h3M8 12h3M8 16h3",
+  "M3 19v-1a5 5 0 0 1 10 0v1M8 10a3 3 0 1 0 0-6 3 3 0 1 0 0 6M16 5a3 3 0 0 1 0 6M16 14a5 5 0 0 1 5 5",
+  "M12 3v4M10 3h4M5 7h14q2 0 2 2v9q0 2-2 2H5q-2 0-2-2V9q0-2 2-2M8 12v2M16 12v2M1 12v3M23 12v3",
+];
+const projects = [antisink, shellock].map((image, i) => ({
+  image,
+  name: workExamples[i + 1]!.name,
+}));
+const date = (year: number) =>
+  new Intl.DateTimeFormat(lang, {
+    dateStyle: "medium",
+    timeZone: "UTC",
+  }).format(Date.UTC(year, 9, 1));
+const close = { es: "Cerrar", en: "Close", ca: "Tanca" }[lang];
+const career = [
+  [date(2026) + " — " + t.now, t.current, "Freelance", t.hub],
+  [
+    date(2025) + " — " + date(2026),
+    "Ingersoll Rand",
+    "Fullstack Developer",
+    t.randRole,
+  ],
+  ["2023 — 2025", "Fullstack Developer", "Freelance", t.freelance],
+  ["2021 — 2023", "Shellock", "Fullstack Developer, CTO", t.cto],
+  ["2017 — 2021", "Marfeel", "Frontend Developer, Frontend Tech Lead", t.lead],
+];
+---
+
+<!doctype html>
+<html lang={lang} id={mode === "ai" ? "intro" : undefined}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Victor Carpio | {headline.join(" ")} · Barcelona</title>
+    <meta name="description" content={pitch} />
+    <meta
+      property="og:title"
+      content={"Victor Carpio | " + headline.join(" ")}
+    />
+    <meta property="og:description" content={pitch} />
+    <meta
+      property="og:image"
+      content={new URL(portrait.src, Astro.site).href}
+    />
+    <link
+      rel="preload"
+      href={font}
+      as="font"
+      type="font/woff2"
+      crossorigin="anonymous"
+    />
+    {mode === "ai" && (
+      <link rel="alternate" type="application/json" href="/site.json" />
+    )}
+    <link rel="icon" href="/favicon.svg" />
+    <link rel="canonical" href={url(lang)} />
+    {langs.map((l) => (
+      <link rel="alternate" hreflang={l} href={url(l)} />
+    ))}
+    <link rel="alternate" hreflang="x-default" href={url("es")} />
+  </head>
+  <body class={mode} id="top">
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="#intro">
+          <img src="/favicon.svg" alt="" width="36" height="36" />
+          vcarpio.dev
+        </a>
+        <nav class="modes" aria-label={t.visitor}>
+          <span class="mode-pill" aria-hidden="true" style={`grid-column:${modes.indexOf(mode)+1}`}></span>
+          {modes.map((kind, i) => (
+            <a
+              href={route(lang, kind)}
+              style={`grid-column:${i+1};--tab-name:tab-${kind}`}
+              aria-current={mode === kind ? "page" : undefined}
+            >
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d={paths[i]} />
+              </svg>
+              {t.views[i]}
+            </a>
+          ))}
+        </nav>
+        <div class="tools">
+          <details class="lang">
+            <summary aria-label={t.language}>
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+              >
+                <circle cx="12" cy="12" r="10" />
+                <ellipse cx="12" cy="12" rx="4.3" ry="10" />
+                <path d="M2 12h20" />
+              </svg>
+              <span>{lang.toUpperCase()}</span>
+              <svg width="13" viewBox="0 0 12 12">
+                <path
+                  d="m2 4 4 4 4-4"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  fill="none"
+                />
+              </svg>
+            </summary>
+            <div>
+              {langs.map((l) => (
+                <a
+                  href={route(l, mode)}
+                  lang={l}
+                  aria-current={l === lang ? "page" : undefined}
+                >
+                  {locales[l]}
+                </a>
+              ))}
+            </div>
+          </details>
+          {mode === "ai" ? (
+            <a class="btn secondary" href="/site.json">
+              JSON <ActionIcon />
+            </a>
+          ) : (
+            <div class="talk">
+              <a class="btn secondary" href="#contact">{t.talk}</a>
+              <details class="direct">
+                <summary aria-label={t.direct}>
+                  <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="m3 6 5 5 5-5" />
+                  </svg>
+                </summary>
+                <div>
+                  <a href={`mailto:${profile.contact}?subject=vcarpio.dev%20-%20${mode}%20${lang}`}>
+                    {profile.contact} <ActionIcon />
+                  </a>
+                  <a href="https://www.linkedin.com/in/victorcarpio/">
+                    LinkedIn <ActionIcon />
+                  </a>
+                </div>
+              </details>
+            </div>
+          )}
+        </div>
+      </div>
+    </header>
+    <main>
+      <section id={mode === "ai" ? undefined : "intro"}>
+        {mode === "ai" ? (
+          <div class="wrap machine">
+            <div>
+              <div class="kicker">~/vcarpio.dev / {lang}</div>
+              <h1>{t.aiTitle}<span aria-hidden="true">_</span></h1>
+              <p>{pitch}</p>
+              <dl class="meta">
+                <dt>{t.localeLabel}</dt><dd>es / ca / en</dd>
+                <dt>GET</dt><dd><a class="inline-link" href="/site.json">/site.json <ActionIcon /></a></dd>
+              </dl>
+            </div>
+            <div class="record">
+              <div class="terminal-title"><span aria-hidden="true">● ● ●</span> {t.routes} / {lang}</div>
+              {siteMap(lang).map(({path,label,links})=>(
+                <div class="branch">
+                  <a href={path}>{path} <span>{label}</span></a>
+                  {links.map(link=>(
+                    <a href={link.href}><code>#{link.href.split("#")[1]}</code><span>{link.label}</span></a>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </div>
+        ) : (
+          <div class="wrap hero">
+            <div class="copy">
+              <h1>
+                {headline[0]}{" "}
+                <em>
+                  {headline[1]}
+                  {mode === "business" ? "." : ""}
+                </em>
+              </h1>
+              <p>{pitch}</p>
+              <div class="actions">
+                <a
+                  class="btn"
+                  href={mode === "partner" ? "#method" : "#contact"}
+                >
+                  {mode === "partner" ? t.more : cta}
+                  <ActionIcon />
+                </a>
+                <a class="explore" href={mode === "business" ? "#projects" : "#contact"}>
+                  {mode === "business" ? t.see : t.talk}
+                  <ActionIcon name="down" />
+                </a>
+              </div>
+            </div>
+            <div class="art">
+              <Image
+                src={mode === "partner" ? workshop : portrait}
+                widths={mode === "partner" ? [960, 1440, 1924] : [440, 700, 1024]}
+                sizes={mode === "partner"
+                  ? "(max-width:760px) 240vw, min(112vw, 176vh)"
+                  : "(max-width:760px) 74vw, min(36vw, 55vh)"}
+                quality={87}
+                loading="eager"
+                fetchpriority="high"
+                alt="Victor Carpio Fernández"
+              />
+              <div class="caption">
+                <svg
+                  viewBox="0 0 20 20"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                >
+                  <path d="M17 8q0 4-7 11Q3 12 3 8a7 7 0 0 1 14 0Z" />
+                  <circle cx="10" cy="8" r="2.5" />
+                </svg>
+                Barcelona
+              </div>
+            </div>
+          </div>
+        )}
+        {mode === "business" && (
+          <div class="clients">
+            <div class="wrap">
+              <p>{t.clients}</p>
+              <img class="ir" src={irLogo.src} alt="Ingersoll Rand" />
+              <img src={wheelhub.src} alt="Wheelhub" />
+              <div class="anti" role="img" aria-label="Antisink Systems">
+                <img src={antiLogo.src} alt="" />
+                <span>
+                  <b>ANTI</b>SINK<small>SYSTEMS</small>
+                </span>
+              </div>
+              <img class="shell" src={shellLogo.src} alt="Shellock" />
+              <img class="marfeel" src={marfeel.src} alt="Marfeel" />
+            </div>
+          </div>
+        )}
+      </section>
+      {mode === "partner" && (
+        <>
+          <section id="method">
+            <div class="wrap notebook">
+              <div>
+                <div class="kicker">{t.methodLabel}</div>
+                <h2>{t.methodTitle}</h2>
+                <p>{t.methodLead}</p>
+              </div>
+              <ol>
+                {t.steps.map(([title,desc],i)=>(
+                  <li><span>0{i+1}</span><div><h3>{title}</h3><p>{desc}</p></div></li>
+                ))}
+              </ol>
+            </div>
+          </section>
+          <AppliedAI lang={lang} mode="partner" />
+          <section id="stack">
+            <div class="wrap block toolkit">
+              <h2>{t.stackTitle}</h2>
+              {t.tools.map(([title,desc],i)=>(
+                <article><h3>{title}</h3><p>{desc}</p><small>{toolbox[i]!.join(" · ")}</small></article>
+              ))}
+            </div>
+          </section>
+        </>
+      )}
+      {mode !== "ai" && (
+        <section id="services">
+          <div class="wrap workshop">
+            <div>
+              <div class="kicker">{mode === "partner" ? t.collabLabel : labels[1]}</div>
+              <h2>{work}</h2>
+              <label class="mobile-choice">
+                <select aria-label={work}>
+                  {options.map(([title], i) => <option value={i}>{title}</option>)}
+                </select>
+                <span aria-hidden="true">{options[0][0]}</span>
+                <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="m3 6 5 5 5-5" />
+                </svg>
+              </label>
+              <div class="choices">
+                {options.map(([title], i) => (
+                  <button
+                    aria-pressed={i === 0 ? "true" : "false"}
+                    data-choice={i}
+                  >
+                    {title}
+                    <ActionIcon name="next" />
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div class="response" aria-live="polite">
+              {options.map(([, desc, question, result], i) => (
+                <div inert={i !== 0} data-answer={i}>
+                  <small>
+                    0{i + 1} / 0{options.length}
+                  </small>
+                  <h3>{result}</h3>
+                  <p>{desc}</p>
+                  <p class="prompt">{question}</p>
+                  <a
+                    class="btn"
+                    data-prompt={question}
+                    data-cue={options[i]![5]}
+                    href="#contact"
+                  >
+                    {mode === "business" ? t.talk : cta} <ActionIcon />
+                  </a>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+      {mode === "business" && <AppliedAI lang={lang} mode="business" />}
+      {mode === "business" && (
+        <section id="projects">
+          <div class="wrap block">
+            <h2>{t.projects}</h2>
+            <div class="featured">
+              <h3>{workExamples[0]!.name}</h3>
+              <div>
+                <h3>{t.caseTitle}</h3>
+                <p>{t.rand}</p>
+                <div class="brand-examples">
+                  <a class="inline-link" href="https://www.irco.com/en/brands/" target="_blank" rel="noopener">
+                    {t.brandsLink} <ActionIcon />
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="cases">
+              {projects.map((p, i) => (
+                <div class="case">
+                  <div class="case-header">
+                    <div>
+                      <h3>{p.name}</h3>
+                      <p>{t.cases[i]}</p>
+                    </div>
+                    <div class="gallery-controls">
+                      <button
+                        type="button"
+                        aria-haspopup="dialog"
+                        aria-controls={"case" + i}
+                      >
+                        {t.expand}
+                        <svg
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.9"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                        >
+                          <path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6" />
+                        </svg>
+                      </button>
+                    </div>
+                  </div>
+                  <div
+                    class="preview"
+                    tabindex="0"
+                    role="group"
+                    aria-label={p.name}
+                  >
+                    <Image
+                      src={p.image}
+                      widths={[960, 1280, 1800, 2400]}
+                      sizes="(max-width: 760px) 86vw, (max-width: 1370px) 90vw, 1180px"
+                      quality={86}
+                      loading="lazy"
+                      alt={p.name}
+                    />
+                  </div>
+                  <dialog id={"case" + i} aria-label={p.name}>
+                    <form method="dialog">
+                      <h3>{p.name}</h3>
+                      <button aria-label={close}>×</button>
+                    </form>
+                    <div class="zoom">
+                      <Image
+                        src={p.image}
+                        widths={[960, 1500, 2200]}
+                        sizes="(max-width:760px) 90vw, 85vw"
+                        loading="lazy"
+                        alt={p.name}
+                      />
+                    </div>
+                    <div class="case-caption">
+                      <p>{t.cases[i]}</p>
+                      <a class="btn" href="#contact">
+                        {cta}
+                        <ActionIcon />
+                      </a>
+                    </div>
+                  </dialog>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+      {mode === "business" && (
+        <section id="experience">
+          <div class="wrap block">
+            <h2>{t.career}</h2>
+            {career.map(([year, name, role, desc]) => (
+              <article>
+                <small>{year}</small>
+                <div>
+                  <h3>{name}</h3>
+                  {role}
+                </div>
+                <p>{desc}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
+      {mode !== "ai" && <Contact lang={lang} mode={mode} />}
+    </main>
+    {mode !== "ai" && (
+      <footer style={`--start-progress:${100 / sections[mode].length}%`}>
+        <div class="wrap">
+          <div class="counter">
+            <div>
+              <b>01</b> / {String(sections[mode].length).padStart(2, "0")}
+            </div>
+            <span>{t.swipe}</span>
+          </div>
+          <nav>
+            {sections[mode].map((id, i) => (
+              <a aria-current={i === 0 ? "step" : undefined} href={"#" + id}>
+                {labels[i]}
+              </a>
+            ))}
+          </nav>
+          <div class="arrows">
+            {[t.back, t.forward].map((label, i) => (
+              <button aria-label={label} aria-keyshortcuts={i ? "ArrowDown" : "ArrowUp"} data-move={i ? 1 : -1} disabled={!i}>
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M3 12h18m-7-7 7 7-7 7" />
+                </svg>
+                <span>{label}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+      </footer>
+    )}
+    <script>
+      document
+        .querySelectorAll<HTMLDialogElement>("dialog")
+        .forEach((dialog) => {
+          const trigger = document.querySelector<HTMLButtonElement>(
+            '[aria-controls="' + dialog.id + '"]',
+          )!;
+          const card = dialog.closest(".case")!;
+          const preview = card.querySelector<HTMLElement>(".preview")!;
+          const open = () => dialog.showModal();
+          trigger.onclick = open;
+          preview.onclick = open;
+          preview.onkeydown = (event) => {
+            if (event.key === "Enter") open();
+          };
+          dialog.querySelector("a")!.onclick = () => dialog.close();
+          dialog.onclick = (e) => {
+            if (e.target === dialog) dialog.close();
+          };
+        });
+      const languages = document.querySelector<HTMLDetailsElement>(".lang")!;
+      const menus = document.querySelectorAll<HTMLDetailsElement>(".tools details");
+      document.addEventListener("click", (event) => {
+        menus.forEach(menu => {
+          if (!menu.contains(event.target as Node) || (event.target as Element).closest("a")) {
+            menu.open = false;
+          }
+        });
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key !== "Escape") return;
+        menus.forEach(menu => {
+          if (!menu.open) return;
+          menu.open = false;
+          menu.querySelector("summary")?.focus();
+        });
+      });
+      languages.querySelectorAll("a").forEach(
+        (a) =>
+          (a.onclick = () => {
+            a.hash = location.hash;
+          }),
+      );
+      const track = document.querySelector("main")!;
+      const choices =
+        document.querySelectorAll<HTMLButtonElement>("[data-choice]");
+      const picker = document.querySelector<HTMLSelectElement>(".mobile-choice select");
+      const answers = document.querySelectorAll<HTMLElement>("[data-answer]");
+      if (picker) {
+        const selectChoice = (index: number) => {
+          picker.selectedIndex = index;
+          picker.nextElementSibling!.textContent = picker.options[index]!.text;
+          choices.forEach((item, i) =>
+            item.setAttribute("aria-pressed", String(i === index)),
+          );
+          answers.forEach((panel, i) => (panel.inert = i !== index));
+        };
+        picker.onchange = () => {
+          selectChoice(picker.selectedIndex);
+          const selector = picker.parentElement!;
+          const top = selector.getBoundingClientRect().bottom;
+          const answer = answers[picker.selectedIndex]!;
+          const hidden = top - answer.getBoundingClientRect().top;
+          if (hidden > 0) track.scrollBy({ top: -hidden - 24, behavior: "instant" });
+        };
+        choices.forEach((choice, i) => (choice.onclick = () => selectChoice(i)));
+      }
+      const panels = Array.from(track.querySelectorAll("section"));
+      const links = document.querySelectorAll<HTMLAnchorElement>("footer nav a");
+      const profiles = Array.from(document.querySelectorAll<HTMLAnchorElement>(".modes a"));
+      const activeProfile = profiles.findIndex(link => link.hasAttribute("aria-current"));
+      document.addEventListener("keydown", (e) => {
+        if (e.defaultPrevented || e.ctrlKey || e.shiftKey || e.metaKey || e.altKey ||
+            (e.target as Element).closest("input,textarea,select,dialog,[contenteditable]")) return;
+        if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+          e.preventDefault();
+          if (!e.repeat) profiles[activeProfile + (e.key === "ArrowRight" ? 1 : -1)]?.click();
+          return;
+        }
+        if (scrollVertically && (e.key === "ArrowDown" || e.key === "ArrowUp")) {
+          e.preventDefault();
+          scrollVertically(e.key === "ArrowDown");
+        }
+      });
+      let scrollVertically: ((down: boolean) => void) | undefined;
+      if (links.length) {
+        // Let the browser restore a fragment or history entry before animating navigation.
+        window.addEventListener("pageshow", () => {
+          requestAnimationFrame(() => { track.dataset.ready = ""; });
+        }, { once: true });
+        const controls =
+          document.querySelectorAll<HTMLButtonElement>("[data-move]");
+        let index = -1;
+        let destination: number | undefined;
+        const update = () => {
+          const center =
+            track.getBoundingClientRect().top + track.clientHeight / 2;
+          const current = destination ?? panels.findIndex(
+            (panel) => panel.getBoundingClientRect().bottom > center,
+          );
+          if (current < 0 || current === index) return;
+          index = current;
+          controls[0]!.disabled = index === 0;
+          controls[1]!.disabled = index === panels.length - 1;
+          document.body.style.setProperty(
+            "--progress",
+            ((index + 1) * 100) / panels.length + "%",
+          );
+          links.forEach((link, i) =>
+            i === index
+              ? link.setAttribute("aria-current", "step")
+              : link.removeAttribute("aria-current"),
+          );
+          document.querySelector(".counter b")!.textContent = String(
+            index + 1,
+          ).padStart(2, "0");
+        };
+        // Keep the selected section highlighted while intermediate panels scroll past.
+        links.forEach((link, i) => link.addEventListener("click", (event) => {
+          if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+          destination = i;
+          update();
+        }));
+        const resumeTracking = () => {
+          destination = undefined;
+          update();
+        };
+        track.addEventListener("wheel", resumeTracking, { passive: true });
+        document.addEventListener("pointerdown", resumeTracking);
+        document.addEventListener("keydown", resumeTracking);
+        track.onscroll = update;
+        // Measure each spacing option as a batch, keeping the roomiest one that fits.
+        const fitPanels = () => {
+          const height = track.getBoundingClientRect().height;
+          const overflow = (panel: HTMLElement) =>
+            panel.getBoundingClientRect().height - height;
+          panels.forEach((panel) => panel.removeAttribute("data-fit"));
+          let candidates = panels.filter((panel) => {
+            const extra = overflow(panel);
+            return extra > 0 && extra <= Math.min(120, height * 0.2);
+          });
+          for (const fit of ["trim", "compact"]) {
+            if (!candidates.length) break;
+            candidates.forEach((panel) => (panel.dataset.fit = fit));
+            candidates = candidates.filter((panel) => overflow(panel) > 0);
+          }
+          // Keep the original rhythm when the content still needs scrolling.
+          candidates.forEach((panel) => panel.removeAttribute("data-fit"));
+          update();
+        };
+        const resize = new ResizeObserver(fitPanels);
+        resize.observe(track);
+        document.fonts.ready.then(fitPanels);
+        fitPanels();
+        const move = (step: number) => {
+          const panel = panels[index + step];
+          if (!panel) return;
+          panel.scrollIntoView({ block: "start" });
+          history.replaceState(null, "", "#" + panel.id);
+        };
+        controls.forEach(
+          (b) => (b.onclick = () => move(Number(b.dataset.move))),
+        );
+        scrollVertically = (down) => {
+          const panel = panels[index]!.getBoundingClientRect();
+          const viewport = track.getBoundingClientRect();
+          const remaining = down
+            ? panel.bottom - viewport.bottom
+            : viewport.top - panel.top;
+          if (remaining > 1) {
+            track.scrollBy({
+              top:
+                (down ? 1 : -1) *
+                (remaining <= track.clientHeight * 0.95
+                  ? remaining
+                  : track.clientHeight * 0.8),
+            });
+          } else move(down ? 1 : -1);
+        };
+        track.addEventListener("scrollend", () => {
+          resumeTracking();
+          const id = panels[index]!.id;
+          if (location.hash !== "#" + id)
+            history.replaceState(null, "", "#" + id);
+        });
+      }
+    </script>
+    <SpeedInsights />
+  </body>
+</html>
